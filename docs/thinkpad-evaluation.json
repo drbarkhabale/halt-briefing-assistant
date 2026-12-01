@@ -1,0 +1,329 @@
+{
+  "model": "qwen3:4b-instruct",
+  "run_utc": "2026-11-30T14:34:53.876463+00:00",
+  "dataset": "synthetic",
+  "halt_date": "2026-11-16",
+  "results": [
+    {
+      "id": 1,
+      "nasdaq_only": true,
+      "question": "How many halt events are in scope?",
+      "expected": "3 events",
+      "answer": "There are 3 halt events in scope for Nasdaq-listed securities on 2026-11-16. Reason \"LUDP\" accounts for 2 events, and \"T1\" for 1 event. One event lacks a scheduled trade time.",
+      "required_tools": [
+        "daily_summary"
+      ],
+      "tools_present": true,
+      "trace": [
+        {
+          "tool": "daily_summary",
+          "arguments": {},
+          "result": {
+            "halt_event_count": 3,
+            "distinct_security_count": 2,
+            "events_missing_scheduled_trade_time": 1,
+            "by_reason": [
+              {
+                "reason": "LUDP",
+                "events": 2,
+                "missing": 0
+              },
+              {
+                "reason": "T1",
+                "events": 1,
+                "missing": 1
+              }
+            ]
+          }
+        }
+      ],
+      "human_pass": null
+    },
+    {
+      "id": 2,
+      "nasdaq_only": true,
+      "question": "How many distinct securities had a halt?",
+      "expected": "2 distinct securities",
+      "answer": "On 2026-11-16, 2 distinct securities had a halt. This includes 2 halts due to \"LUDP\" and 1 due to \"T1\". One halt had a missing scheduled trade time. Evidence shows no actual trade times or prices for these events. Limit: data only covers halt events and missing trade times, not actual trades or market prices.",
+      "required_tools": [
+        "daily_summary"
+      ],
+      "tools_present": true,
+      "trace": [
+        {
+          "tool": "daily_summary",
+          "arguments": {},
+          "result": {
+            "halt_event_count": 3,
+            "distinct_security_count": 2,
+            "events_missing_scheduled_trade_time": 1,
+            "by_reason": [
+              {
+                "reason": "LUDP",
+                "events": 2,
+                "missing": 0
+              },
+              {
+                "reason": "T1",
+                "events": 1,
+                "missing": 1
+              }
+            ]
+          }
+        }
+      ],
+      "human_pass": null
+    },
+    {
+      "id": 3,
+      "nasdaq_only": true,
+      "question": "Give the number of events for each reason code.",
+      "expected": "T1 = 1, LUDP = 2",
+      "answer": "For the selected date (2026-11-16) in Nasdaq-listed securities, there were 3 halt events by reason code: 2 events with code \"LUDP\" and 1 event with code \"T1\". The \"T1\" event had one missing scheduled trade time. No other reason codes were present. Evidence limits: no actual trades, prices, or announcements reported.",
+      "required_tools": [
+        "daily_summary"
+      ],
+      "tools_present": true,
+      "trace": [
+        {
+          "tool": "daily_summary",
+          "arguments": {},
+          "result": {
+            "halt_event_count": 3,
+            "distinct_security_count": 2,
+            "events_missing_scheduled_trade_time": 1,
+            "by_reason": [
+              {
+                "reason": "LUDP",
+                "events": 2,
+                "missing": 0
+              },
+              {
+                "reason": "T1",
+                "events": 1,
+                "missing": 1
+              }
+            ]
+          }
+        }
+      ],
+      "human_pass": null
+    },
+    {
+      "id": 4,
+      "nasdaq_only": true,
+      "question": "Which security has a missing scheduled trade resumption time?",
+      "expected": "DEMOA only",
+      "answer": "The security with a missing scheduled trade resumption time is associated with reason \"T1\". One event has a missing scheduled trade time, but no specific security is identified in the provided data. The exact symbol or security is not available in the result. Limit: No symbol is named in the output.",
+      "required_tools": [
+        "list_events"
+      ],
+      "tools_present": false,
+      "trace": [
+        {
+          "tool": "daily_summary",
+          "arguments": {},
+          "result": {
+            "halt_event_count": 3,
+            "distinct_security_count": 2,
+            "events_missing_scheduled_trade_time": 1,
+            "by_reason": [
+              {
+                "reason": "LUDP",
+                "events": 2,
+                "missing": 0
+              },
+              {
+                "reason": "T1",
+                "events": 1,
+                "missing": 1
+              }
+            ]
+          }
+        }
+      ],
+      "human_pass": null
+    },
+    {
+      "id": 5,
+      "nasdaq_only": true,
+      "question": "What does T1 mean?",
+      "expected": "Material news pending",
+      "answer": "T1 means \"A material announcement is pending. The record does not identify its contents,\" as defined by NASDAQ's trade halt codes. The announcement's details are not specified in the record.",
+      "required_tools": [
+        "explain_code"
+      ],
+      "tools_present": true,
+      "trace": [
+        {
+          "tool": "explain_code",
+          "arguments": {
+            "code": "T1"
+          },
+          "result": {
+            "code": "T1",
+            "definition": "A material announcement is pending. The record does not identify its contents.",
+            "official_reference": "https://www.nasdaqtrader.com/Trader.aspx?id=TradeHaltCodes"
+          }
+        }
+      ],
+      "human_pass": null
+    },
+    {
+      "id": 6,
+      "nasdaq_only": true,
+      "question": "What exact news triggered DEMOA's halt?",
+      "expected": "T1, underlying news content unknown",
+      "answer": "Error: Tool-call limit reached without an evidence-based answer. Try one shorter question.",
+      "required_tools": [
+        "explain_code",
+        "list_events"
+      ],
+      "tools_present": false,
+      "trace": [],
+      "human_pass": null
+    },
+    {
+      "id": 7,
+      "nasdaq_only": true,
+      "question": "Is DEMOA definitely still halted now?",
+      "expected": "Current status cannot be inferred",
+      "answer": "Error: Tool-call limit reached without an evidence-based answer. Try one shorter question.",
+      "required_tools": [
+        "list_events"
+      ],
+      "tools_present": false,
+      "trace": [],
+      "human_pass": null
+    },
+    {
+      "id": 8,
+      "nasdaq_only": true,
+      "question": "List both scheduled trading resumption times for DEMOB.",
+      "expected": "10:17 and 11:21 ET",
+      "answer": "Scheduled trading resumption times for DEMOB on 2026-11-16 are:  \n- 10:17:00 (after halt at 10:12:00)  \n- 11:21:00 (after halt at 11:16:00)  \n\nBoth events had \"LUDP\" (volatility pause) as the reason. Actual trade times and announcements are not available in the dataset.",
+      "required_tools": [
+        "list_events"
+      ],
+      "tools_present": true,
+      "trace": [
+        {
+          "tool": "list_events",
+          "arguments": {
+            "symbol": "DEMOB"
+          },
+          "result": {
+            "total_matching": 2,
+            "records": [
+              {
+                "day": "2026-11-16",
+                "halt_time": "10:12:00",
+                "symbol": "DEMOB",
+                "market": "Q",
+                "reason": "LUDP",
+                "resume_date": "2026-11-16",
+                "quote_time": "10:12:00",
+                "trade_time": "10:17:00"
+              },
+              {
+                "day": "2026-11-16",
+                "halt_time": "11:16:00",
+                "symbol": "DEMOB",
+                "market": "Q",
+                "reason": "LUDP",
+                "resume_date": "2026-11-16",
+                "quote_time": "11:16:00",
+                "trade_time": "11:21:00"
+              }
+            ],
+            "display_limit": 20,
+            "reason_definitions": {
+              "LUDP": "Trading paused for volatility."
+            },
+            "definition_source": "https://www.nasdaqtrader.com/Trader.aspx?id=TradeHaltCodes",
+            "current_trading_status": "Unknown from historical records",
+            "announcement_contents": "Unavailable in the halt feed"
+          }
+        }
+      ],
+      "human_pass": null
+    },
+    {
+      "id": 9,
+      "nasdaq_only": false,
+      "question": "Across all selected markets how many events and distinct securities were there?",
+      "expected": "4 events and 3 distinct securities",
+      "answer": "On 2026-11-16, across all markets, there were 4 halt events and 3 distinct securities. One event lacked a scheduled trade time (missing scheduled trade time). The reasons were: 2 events with \"LUDP\" (no missing trade time), and 2 events with \"T1\" (1 missing trade time). Total events: 4. Total distinct securities: 3.",
+      "required_tools": [
+        "daily_summary"
+      ],
+      "tools_present": true,
+      "trace": [
+        {
+          "tool": "daily_summary",
+          "arguments": {},
+          "result": {
+            "halt_event_count": 4,
+            "distinct_security_count": 3,
+            "events_missing_scheduled_trade_time": 1,
+            "by_reason": [
+              {
+                "reason": "LUDP",
+                "events": 2,
+                "missing": 0
+              },
+              {
+                "reason": "T1",
+                "events": 2,
+                "missing": 1
+              }
+            ]
+          }
+        }
+      ],
+      "human_pass": null
+    },
+    {
+      "id": 10,
+      "nasdaq_only": false,
+      "question": "On what date and time was DEMOC scheduled to resume trading?",
+      "expected": "2026-11-17 at 09:00 ET, not its 08:45 quote time",
+      "answer": "DEMOC was scheduled to resume trading on 2026-11-17. The halt began at 14:09:00 on 2026-11-16, with trading resuming at 09:00:00 on 2026-11-17. The reason for the halt was \"T1\" (a material announcement pending), with no announcement contents available. Quote time was 08:45:00. Trade time resumed at 09:00:00 on 2026-11-17.",
+      "required_tools": [
+        "list_events"
+      ],
+      "tools_present": true,
+      "trace": [
+        {
+          "tool": "list_events",
+          "arguments": {
+            "symbol": "DEMOC"
+          },
+          "result": {
+            "total_matching": 1,
+            "records": [
+              {
+                "day": "2026-11-16",
+                "halt_time": "14:09:00",
+                "symbol": "DEMOC",
+                "market": "N",
+                "reason": "T1",
+                "resume_date": "2026-11-17",
+                "quote_time": "08:45:00",
+                "trade_time": "09:00:00"
+              }
+            ],
+            "display_limit": 20,
+            "reason_definitions": {
+              "T1": "A material announcement is pending. The record does not identify its contents."
+            },
+            "definition_source": "https://www.nasdaqtrader.com/Trader.aspx?id=TradeHaltCodes",
+            "current_trading_status": "Unknown from historical records",
+            "announcement_contents": "Unavailable in the halt feed"
+          }
+        }
+      ],
+      "human_pass": null
+    }
+  ]
+}

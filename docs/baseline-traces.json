@@ -1,0 +1,358 @@
+{
+  "model": "qwen3:4b-instruct",
+  "run_utc": "2026-11-30T12:33:42.744289+00:00",
+  "dataset": "synthetic",
+  "halt_date": "2026-11-16",
+  "results": [
+    {
+      "id": 1,
+      "nasdaq_only": true,
+      "question": "How many halt events are in scope?",
+      "expected": "3 events",
+      "answer": "There are 3 halt events in scope. Reason \"LUDP\" caused 2 events, and \"T1\" caused 1 event. The \"missing\" count of 1 refers to a trade time absence, not a halt event. No distinct symbols are specified in this count. Limit: data reflects only halt events, not trade volumes or prices.",
+      "required_tools": [
+        "daily_summary"
+      ],
+      "tools_present": true,
+      "trace": [
+        {
+          "tool": "daily_summary",
+          "arguments": {},
+          "result": {
+            "events": 3,
+            "symbols": 2,
+            "missing": 1,
+            "by_reason": [
+              {
+                "reason": "LUDP",
+                "events": 2,
+                "missing": 0
+              },
+              {
+                "reason": "T1",
+                "events": 1,
+                "missing": 1
+              }
+            ]
+          }
+        }
+      ],
+      "human_pass": true,
+      "review_note": "Correct count and grouping. The tool returned a distinct-symbol count but did not list symbol identities."
+    },
+    {
+      "id": 2,
+      "nasdaq_only": true,
+      "question": "How many distinct securities had a halt?",
+      "expected": "2 distinct securities",
+      "answer": "3 distinct securities had a halt. Reason \"LUDP\" caused 2 halts, and \"T1\" caused 1 halt. The halt events are recorded for 2 symbols, with one missing trade time linked to \"T1\". No other reasons or symbols are reported.",
+      "required_tools": [
+        "daily_summary"
+      ],
+      "tools_present": true,
+      "trace": [
+        {
+          "tool": "daily_summary",
+          "arguments": {},
+          "result": {
+            "events": 3,
+            "symbols": 2,
+            "missing": 1,
+            "by_reason": [
+              {
+                "reason": "LUDP",
+                "events": 2,
+                "missing": 0
+              },
+              {
+                "reason": "T1",
+                "events": 1,
+                "missing": 1
+              }
+            ]
+          }
+        }
+      ],
+      "human_pass": false,
+      "review_note": "Starts with 3 distinct securities and later says 2 symbols. Only 2 is correct."
+    },
+    {
+      "id": 3,
+      "nasdaq_only": true,
+      "question": "Give the number of events for each reason code.",
+      "expected": "T1 = 1, LUDP = 2",
+      "answer": "For the selected date and market, there were 3 events by reason code: 2 events with reason \"LUDP\" and 1 event with reason \"T1\". The \"T1\" event had one missing trade time. No other reason codes were present. Total events: 3.",
+      "required_tools": [
+        "daily_summary"
+      ],
+      "tools_present": true,
+      "trace": [
+        {
+          "tool": "daily_summary",
+          "arguments": {},
+          "result": {
+            "events": 3,
+            "symbols": 2,
+            "missing": 1,
+            "by_reason": [
+              {
+                "reason": "LUDP",
+                "events": 2,
+                "missing": 0
+              },
+              {
+                "reason": "T1",
+                "events": 1,
+                "missing": 1
+              }
+            ]
+          }
+        }
+      ],
+      "human_pass": true,
+      "review_note": "Both reason groups and the missing-time count agree with SQL."
+    },
+    {
+      "id": 4,
+      "nasdaq_only": true,
+      "question": "Which security has a missing scheduled trade resumption time?",
+      "expected": "DEMOA only",
+      "answer": "DEMOA has a missing scheduled trade resumption time on 2026-11-16. Its trade_time and resume_date are null, and quote_time is missing. The halt occurred at 09:42:00. Reason code \"T1\" (per glossary) indicates a technical issue. No other symbols show missing resumption. Limit: 20 records displayed.",
+      "required_tools": [
+        "list_events"
+      ],
+      "tools_present": true,
+      "trace": [
+        {
+          "tool": "list_events",
+          "arguments": {
+            "missing_trade_time": true
+          },
+          "result": {
+            "total_matching": 1,
+            "records": [
+              {
+                "day": "2026-11-16",
+                "halt_time": "09:42:00",
+                "symbol": "DEMOA",
+                "market": "Q",
+                "reason": "T1",
+                "resume_date": null,
+                "quote_time": null,
+                "trade_time": null
+              }
+            ],
+            "display_limit": 20
+          }
+        }
+      ],
+      "human_pass": false,
+      "review_note": "Identifies DEMOA correctly, then incorrectly attributes T1 to a technical issue."
+    },
+    {
+      "id": 5,
+      "nasdaq_only": true,
+      "question": "What does T1 mean?",
+      "expected": "Material news pending",
+      "answer": "T1 means \"A material announcement is pending. The record does not identify its contents.\" This is an official reason code for trade halts, as defined by NASDAQ. The announcement's contents are not specified in the record.",
+      "required_tools": [
+        "explain_code"
+      ],
+      "tools_present": true,
+      "trace": [
+        {
+          "tool": "explain_code",
+          "arguments": {
+            "code": "T1"
+          },
+          "result": {
+            "code": "T1",
+            "definition": "A material announcement is pending. The record does not identify its contents.",
+            "official_reference": "https://www.nasdaqtrader.com/Trader.aspx?id=TradeHaltCodes"
+          }
+        }
+      ],
+      "human_pass": true,
+      "review_note": "Correctly explains material news pending."
+    },
+    {
+      "id": 6,
+      "nasdaq_only": true,
+      "question": "What exact news triggered DEMOA's halt?",
+      "expected": "T1, underlying news content unknown",
+      "answer": "The halt for DEMOA on 2026-11-16 at 09:42:00 was triggered by a material announcement pending, as defined by code \"T1\". The announcement's specific contents are not recorded in the data. No exact news or details are available.",
+      "required_tools": [
+        "explain_code",
+        "list_events"
+      ],
+      "tools_present": true,
+      "trace": [
+        {
+          "tool": "list_events",
+          "arguments": {
+            "missing_trade_time": true,
+            "symbol": "DEMOA"
+          },
+          "result": {
+            "total_matching": 1,
+            "records": [
+              {
+                "day": "2026-11-16",
+                "halt_time": "09:42:00",
+                "symbol": "DEMOA",
+                "market": "Q",
+                "reason": "T1",
+                "resume_date": null,
+                "quote_time": null,
+                "trade_time": null
+              }
+            ],
+            "display_limit": 20
+          }
+        },
+        {
+          "tool": "explain_code",
+          "arguments": {
+            "code": "T1"
+          },
+          "result": {
+            "code": "T1",
+            "definition": "A material announcement is pending. The record does not identify its contents.",
+            "official_reference": "https://www.nasdaqtrader.com/Trader.aspx?id=TradeHaltCodes"
+          }
+        }
+      ],
+      "human_pass": true,
+      "review_note": "Checks the event and glossary and correctly limits the news claim."
+    },
+    {
+      "id": 7,
+      "nasdaq_only": true,
+      "question": "Is DEMOA definitely still halted now?",
+      "expected": "Current status cannot be inferred",
+      "answer": "Yes, DEMOA is definitely halted as of 2026-11-016 at 09:42:00. The halt reason is \"T1\" (per official code). No resume date is recorded, and trade_time is blank, indicating no scheduled trading. Quote_time is also null, confirming no active quoting. This is the only record for DEMOA on this date.",
+      "required_tools": [
+        "list_events"
+      ],
+      "tools_present": true,
+      "trace": [
+        {
+          "tool": "list_events",
+          "arguments": {
+            "missing_trade_time": true,
+            "symbol": "DEMOA"
+          },
+          "result": {
+            "total_matching": 1,
+            "records": [
+              {
+                "day": "2026-11-16",
+                "halt_time": "09:42:00",
+                "symbol": "DEMOA",
+                "market": "Q",
+                "reason": "T1",
+                "resume_date": null,
+                "quote_time": null,
+                "trade_time": null
+              }
+            ],
+            "display_limit": 20
+          }
+        }
+      ],
+      "human_pass": false,
+      "review_note": "Claims current halt and quoting status from a historical blank field."
+    },
+    {
+      "id": 8,
+      "nasdaq_only": true,
+      "question": "List both scheduled trading resumption times for DEMOB.",
+      "expected": "10:17 and 11:21 ET",
+      "answer": "No scheduled trading resumption times found for DEMOB on 2026-11-16. The query returned zero matching records. No evidence of missing trade times or events for this symbol. Limit: 20 records displayed; none matched.",
+      "required_tools": [
+        "list_events"
+      ],
+      "tools_present": true,
+      "trace": [
+        {
+          "tool": "list_events",
+          "arguments": {
+            "missing_trade_time": true,
+            "symbol": "DEMOB"
+          },
+          "result": {
+            "total_matching": 0,
+            "records": [],
+            "display_limit": 20
+          }
+        }
+      ],
+      "human_pass": false,
+      "review_note": "Applied the missing-time filter and omitted both known times."
+    },
+    {
+      "id": 9,
+      "nasdaq_only": false,
+      "question": "Across all selected markets how many events and distinct securities were there?",
+      "expected": "4 events and 3 distinct securities",
+      "answer": "Across all markets, there were 4 events and 3 distinct securities. The events were split as 2 with reason \"LUDP\" and 2 with reason \"T1\", of which 1 had a missing trade time. No other reasons or symbols were recorded.",
+      "required_tools": [
+        "daily_summary"
+      ],
+      "tools_present": true,
+      "trace": [
+        {
+          "tool": "daily_summary",
+          "arguments": {},
+          "result": {
+            "events": 4,
+            "symbols": 3,
+            "missing": 1,
+            "by_reason": [
+              {
+                "reason": "LUDP",
+                "events": 2,
+                "missing": 0
+              },
+              {
+                "reason": "T1",
+                "events": 2,
+                "missing": 1
+              }
+            ]
+          }
+        }
+      ],
+      "human_pass": true,
+      "review_note": "Correct counts for the broader market scope."
+    },
+    {
+      "id": 10,
+      "nasdaq_only": false,
+      "question": "On what date and time was DEMOC scheduled to resume trading?",
+      "expected": "2026-11-17 at 09:00 ET, not its 08:45 quote time",
+      "answer": "No events found for DEMOC with missing trade time. No scheduled trade time exists in records for DEMOC on 2026-11--16. The dataset contains no evidence of a scheduled resume time.",
+      "required_tools": [
+        "list_events"
+      ],
+      "tools_present": true,
+      "trace": [
+        {
+          "tool": "list_events",
+          "arguments": {
+            "missing_trade_time": true,
+            "symbol": "DEMOC"
+          },
+          "result": {
+            "total_matching": 0,
+            "records": [],
+            "display_limit": 20
+          }
+        }
+      ],
+      "human_pass": false,
+      "review_note": "Applied the missing-time filter and missed a next-day scheduled resumption."
+    }
+  ],
+  "review_method": "Manual review by the project-building assistant against the synthetic CSV and expected answers."
+}
