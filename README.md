@@ -1,4 +1,4 @@
-# Trading Halt Briefing Assistant
+# # Nasdaq Trader Data: Trading Halt Briefing Assistant
 
 A market operations analyst preparing a shift handover needs to know which securities had a halt, why the feed flagged them, and which records still lack a scheduled trade resumption time. This independent portfolio project combines dated Nasdaq Trader RSS snapshots, DuckDB analytics, a Streamlit dashboard and a local tool-calling model.
 
